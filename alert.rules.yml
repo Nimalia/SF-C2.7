@@ -1,0 +1,29 @@
+groups:
+  - name: example
+    rules:
+    # 1. Изменился статус-код сайта (если не 200-299, то fail)
+    - alert: SiteStatusCodeChanged
+      expr: probe_success == 0
+      for: 1m
+      labels:
+        severity: critical
+      annotations:
+        summary: "LMS Skillfactory is down or returning bad status code"
+
+    # 2. Задержка превышает 5 секунд
+    - alert: SiteSlowResponse
+      expr: probe_duration_seconds > 5
+      for: 1m
+      labels:
+        severity: warning
+      annotations:
+        summary: "LMS Skillfactory response time is > 5s"
+
+    # 3. Сервер перезагрузился
+    - alert: ServerRebooted
+      expr: (node_time_seconds - node_boot_time_seconds) < 300
+      for: 5s
+      labels:
+        severity: warning
+      annotations:
+        summary: "Test Alert: Telegram Check"

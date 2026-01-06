@@ -1,0 +1,17 @@
+global:
+  resolve_timeout: 5m
+
+route:
+  receiver: 'telegram_bot'
+  group_wait: 10s
+  group_interval: 1m
+  repeat_interval: 1h
+
+receivers:
+- name: 'telegram_bot'
+  telegram_configs:
+  - bot_token: 'YOUR_TOKEN'
+    chat_id: 2820996
+    api_url: https://api.telegram.org
+    message: "🚨 <b>Alert:</b> {{ .GroupLabels.alertname }}\n\n📌 <b>Summary:</b> {{ .CommonAnnotations.summary }}\n\n🔥 <b>Description:</b> {{ .CommonAnnotations.description }}"
+    parse_mode: HTML
